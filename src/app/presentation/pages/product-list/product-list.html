@@ -1,0 +1,112 @@
+@if (showSkeleton()) {
+<app-product-list-skeleton />
+} @else {
+<div class="container">
+  <div class="header">
+    <div class="search-container">
+      <input type="text" placeholder="Search..." class="search-input" (input)="onSearch($event)" />
+    </div>
+    <button class="add-button" routerLink="/products/add">Agregar</button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Logo</th>
+          <th>Nombre del producto</th>
+          <th>Descripción
+            <div class="tooltip-container">
+              <span class="info-icon" tooltiptext="Descripción">i</span>
+              <span class="tooltip-text">Descripción</span>
+            </div>
+          </th>
+          <th>Fecha de liberación
+            <div class="tooltip-container">
+              <span class="info-icon" tooltiptext="Fecha de liberación">i</span>
+              <span class="tooltip-text">Fecha de liberación</span>
+            </div>
+          </th>
+          <th>Fecha de reestructuración
+            <div class="tooltip-container">
+              <span class="info-icon" tooltiptext="Fecha de reestructuración">i</span>
+              <span class="tooltip-text">Fecha de reestructuración</span>
+            </div>
+          </th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of displayedProducts(); track product.id) {
+        <tr>
+          <td>
+            <img [src]="product.logo" alt="Logo" class="product-logo"
+              onerror="this.onerror=null; this.src='logos/no_logo.png'" />
+          </td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ product.date_release | date:'dd/MM/yyyy' }}</td>
+          <td>{{ product.date_revision | date:'dd/MM/yyyy' }}</td>
+          <td class="actions">
+            <div class="menu-container">
+              <button class="menu-dots" (click)="toggleMenu(product.id, $event)">⋮</button>
+              @if (openMenuId() === product.id) {
+              <div class="dropdown-menu">
+                <button (click)="editProduct(product.id)">Editar</button>
+                <button (click)="confirmDelete(product)">Eliminar</button>
+              </div>
+              }
+            </div>
+          </td>
+        </tr>
+        } @empty {
+        <tr>
+          <td colspan="6" class="no-data">No hay productos disponibles</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    <span>{{ filteredProducts().length }} Resultados</span>
+    <select class="limit-select" (change)="onLimitChange($event)" aria-label="Número de resultados por página">
+      @for (limitValue of productLimits; track limitValue) {
+      <option [value]="limitValue" [selected]="limit() === limitValue">{{ limitValue }}</option>
+      }
+    </select>
+  </div>
+
+  @if (totalPages() > 1) {
+  <div class="pagination">
+    <button class="pagination-btn" (click)="goToPreviousPage()" [disabled]="!canGoPrevious()">
+      Anterior
+    </button>
+    <span class="pagination-info">
+      Página {{ currentPage() }} de {{ totalPages() }}
+    </span>
+    <button class="pagination-btn" (click)="goToNextPage()" [disabled]="!canGoNext()">
+      Siguiente
+    </button>
+  </div>
+  }
+</div>
+}
+
+@if (isLoading() && !showSkeleton()) {
+<div class="loading-overlay">
+  <div class="loading-spinner">Cargando...</div>
+</div>
+}
+
+@if (showDeleteModal()) {
+<div class="modal-overlay">
+  <div class="modal-content">
+    <h3>¿Estás seguro de eliminar el producto {{ productToDelete()?.name }}?</h3>
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="cancelDelete()">Cancelar</button>
+      <button class="btn-confirm" (click)="deleteProduct()">Confirmar</button>
+    </div>
+  </div>
+</div>
+}

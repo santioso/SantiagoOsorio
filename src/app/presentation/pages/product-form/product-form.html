@@ -1,0 +1,92 @@
+@if (showSkeleton()) {
+<app-product-form-skeleton />
+} @else {
+<div class="container">
+  <div class="header">
+    <h1>{{ isEditMode() ? 'Formulario de Edición' : 'Formulario de Registro' }}</h1>
+  </div>
+
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+    <div class="form-grid">
+
+      <!-- ID -->
+      <div class="form-group">
+        <label for="id">ID</label>
+        <input id="id" type="text" formControlName="id" [class.error-border]="isFieldInvalid('id')"
+          [readonly]="isEditMode()" [class.disabled-input]="isEditMode()" />
+        <div class="error-message" *ngIf="isFieldInvalid('id')">
+          <span *ngIf="productForm.get('id')?.errors?.['required']">{{ messages.ID_REQUIRED }}</span>
+          <span *ngIf="productForm.get('id')?.errors?.['minlength']">{{ messages.ID_MIN_LENGTH }}</span>
+          <span *ngIf="productForm.get('id')?.errors?.['maxlength']">{{ messages.ID_MAX_LENGTH }}</span>
+          <span *ngIf="productForm.get('id')?.errors?.['idExists']">{{ messages.ID_EXISTS }}</span>
+        </div>
+      </div>
+
+      <!-- Nombre -->
+      <div class="form-group">
+        <label for="name">Nombre</label>
+        <input id="name" type="text" formControlName="name" [class.error-border]="isFieldInvalid('name')" />
+        <div class="error-message" *ngIf="isFieldInvalid('name')">
+          <span *ngIf="productForm.get('name')?.errors?.['required']">{{ messages.NAME_REQUIRED }}</span>
+          <span *ngIf="productForm.get('name')?.errors?.['minlength']">{{ messages.NAME_MIN_LENGTH }}</span>
+          <span *ngIf="productForm.get('name')?.errors?.['maxlength']">{{ messages.NAME_MAX_LENGTH }}</span>
+        </div>
+      </div>
+
+      <!-- Descripción -->
+      <div class="form-group">
+        <label for="description">Descripción</label>
+        <input id="description" type="text" formControlName="description"
+          [class.error-border]="isFieldInvalid('description')" />
+        <div class="error-message" *ngIf="isFieldInvalid('description')">
+          <span *ngIf="productForm.get('description')?.errors?.['required']">{{ messages.DESCRIPTION_REQUIRED }}</span>
+          <span *ngIf="productForm.get('description')?.errors?.['minlength']">{{ messages.DESCRIPTION_MIN_LENGTH
+            }}</span>
+          <span *ngIf="productForm.get('description')?.errors?.['maxlength']">{{ messages.DESCRIPTION_MAX_LENGTH
+            }}</span>
+        </div>
+      </div>
+
+      <!-- Logo -->
+      <div class="form-group">
+        <label for="logo">Logo</label>
+        <input id="logo" type="text" formControlName="logo" [class.error-border]="isFieldInvalid('logo')" />
+        <div class="error-message" *ngIf="isFieldInvalid('logo')">
+          <span *ngIf="productForm.get('logo')?.errors?.['required']">{{ messages.LOGO_REQUIRED }}</span>
+        </div>
+      </div>
+
+      <!-- Fecha Liberación -->
+      <div class="form-group">
+        <label for="date_release">Fecha Liberación</label>
+        <input id="date_release" type="date" formControlName="date_release"
+          [class.error-border]="isFieldInvalid('date_release')" (change)="onDateReleaseChange()" />
+        <div class="error-message" *ngIf="isFieldInvalid('date_release')">
+          <span *ngIf="productForm.get('date_release')?.errors?.['required']">{{ messages.DATE_RELEASE_REQUIRED
+            }}</span>
+          <span *ngIf="productForm.get('date_release')?.errors?.['minDate']">{{ messages.DATE_RELEASE_MIN }}</span>
+        </div>
+      </div>
+
+      <!-- Fecha Revisión -->
+      <div class="form-group">
+        <label for="date_revision">Fecha Revisión</label>
+        <input id="date_revision" type="date" formControlName="date_revision"
+          [class.error-border]="isFieldInvalid('date_revision')" class="disabled-input" readonly />
+        <div class="error-message" *ngIf="isFieldInvalid('date_revision')">
+          <span *ngIf="productForm.get('date_revision')?.errors?.['required']">{{ messages.DATE_REVISION_REQUIRED
+            }}</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="button-group">
+      <button type="button" class="btn-reset" (click)="onReset()" *ngIf="!isEditMode()">Reiniciar</button>
+      <button type="submit" class="btn-submit" [disabled]="productForm.invalid || isSubmitting()">
+        {{ isSubmitting() ? 'Enviando...' : 'Enviar' }}
+      </button>
+    </div>
+  </form>
+</div>
+}

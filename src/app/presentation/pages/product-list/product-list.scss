@@ -1,0 +1,273 @@
+    .container {
+        padding: 2rem;
+        background-color: #fff;
+        font-family: 'Open Sans', sans-serif;
+        position: relative;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+    }
+
+    .search-input {
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        width: 200px;
+    }
+
+    .add-button {
+        background-color: #fdd835;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 2px;
+    }
+
+    .table-container {
+        background-color: white;
+        border: 1px solid #eee;
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+    th {
+        background-color: #f9f9f9;
+        padding: 1rem;
+        font-weight: 400;
+        color: #333;
+        border-bottom: 1px solid #ddd;
+        position: relative;
+    }
+
+    .info-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 15px;
+        height: 15px;
+        border: 1px solid #999;
+        border-radius: 50%;
+        font-size: 10px;
+        margin-left: 5px;
+        color: #555;
+        font-weight: normal;
+        cursor: help;
+        vertical-align: middle;
+        -webkit-user-select: none;
+  user-select: none;
+    }
+
+    td {
+        padding: 1rem;
+        border-bottom: 1px solid #eee;
+        color: #555;
+        vertical-align: middle;
+    }
+
+    .product-logo {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+    }
+
+    .actions {
+        text-align: center;
+    }
+
+    .menu-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    .menu-dots {
+        font-size: 1.5rem;
+        color: #888;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0 0.5rem;
+    }
+
+    .dropdown-menu {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background-color: white;
+        border: 1px solid #ddd;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+        min-width: 100px;
+    }
+
+    .dropdown-menu button {
+        display: block;
+        width: 100%;
+        padding: 0.5rem 1rem;
+        border: none;
+        background: none;
+        text-align: left;
+        cursor: pointer;
+        font-size: 0.9rem;
+    }
+
+    .dropdown-menu button:hover {
+        background-color: #f5f5f5;
+    }
+
+    .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .limit-select {
+        padding: 0.3rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 2rem;
+    }
+
+    /* Modal Styles */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .modal-content {
+        background-color: white;
+        padding: 2rem;
+        border-radius: 4px;
+        width: 90%;
+        max-width: 500px;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .btn-cancel {
+        background-color: #cfcec6d0;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 2px;
+    }
+
+    .btn-confirm {
+        background-color: #fdd835;
+        border: none;
+        padding: 0.8rem 1.5rem;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 2px;
+    }
+
+  .tooltip-container {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  width: 220px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 5px;
+  position: relative;
+  z-index: 1;
+  bottom: 25%;
+  left: 50%;
+  margin-left: -60px;
+}
+
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.loading-spinner {
+  padding: 1rem 2rem;
+  background-color: #fdd835;
+  border-radius: 4px;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1rem 0;
+}
+
+.pagination-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s;
+
+  &:hover:not(:disabled) {
+    background-color: #f5f5f5;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.pagination-info {
+  color: #666;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,37 @@
+.main-layout {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+}
+
+.header {
+    background-color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #0f265c;
+}
+
+.bank-logo {
+    width: 50px;
+}
+
+.app-title {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 2rem;
+}

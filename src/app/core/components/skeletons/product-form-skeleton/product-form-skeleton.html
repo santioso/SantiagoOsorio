@@ -1,0 +1,24 @@
+<div class="container">
+  <!-- Header skeleton -->
+  <div class="header">
+    <div class="skeleton-title"></div>
+  </div>
+
+  <!-- Form skeleton -->
+  <form>
+    <div class="form-grid">
+      @for (field of skeletonFields; track field) {
+      <div class="form-group">
+        <div class="skeleton-label"></div>
+        <div class="skeleton-input"></div>
+      </div>
+      }
+    </div>
+
+    <!-- Buttons skeleton -->
+    <div class="button-group">
+      <div class="skeleton-button skeleton-button-reset"></div>
+      <div class="skeleton-button skeleton-button-submit"></div>
+    </div>
+  </form>
+</div>

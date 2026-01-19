@@ -1,0 +1,65 @@
+<div class="skeleton-container">
+  <!-- Header skeleton -->
+  <div class="skeleton-header">
+    <div class="skeleton-search"></div>
+    <div class="skeleton-button"></div>
+  </div>
+
+  <!-- Table skeleton -->
+  <div class="skeleton-table-container">
+    <table class="skeleton-table">
+      <thead>
+        <tr>
+          <th>
+            <div class="skeleton-th"></div>
+          </th>
+          <th>
+            <div class="skeleton-th"></div>
+          </th>
+          <th>
+            <div class="skeleton-th"></div>
+          </th>
+          <th>
+            <div class="skeleton-th"></div>
+          </th>
+          <th>
+            <div class="skeleton-th"></div>
+          </th>
+          <th>
+            <div class="skeleton-th"></div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of skeletonRows; track item) {
+        <tr>
+          <td>
+            <div class="skeleton-logo"></div>
+          </td>
+          <td>
+            <div class="skeleton-text"></div>
+          </td>
+          <td>
+            <div class="skeleton-text-long"></div>
+          </td>
+          <td>
+            <div class="skeleton-text-short"></div>
+          </td>
+          <td>
+            <div class="skeleton-text-short"></div>
+          </td>
+          <td>
+            <div class="skeleton-actions"></div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer skeleton -->
+  <div class="skeleton-footer">
+    <div class="skeleton-text-short"></div>
+    <div class="skeleton-select"></div>
+  </div>
+</div>
